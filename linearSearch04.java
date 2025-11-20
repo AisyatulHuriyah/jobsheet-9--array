@@ -4,17 +4,29 @@ public class linearSearch04 {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        int[] arrayInt = {34, 18, 26, 48, 72, 20, 56, 63};
-        int key = 20;
-        int result = 0;
+        System.out.print("Enter the number of array: ");
+        int n = scanner.nextInt();
 
-        for (int i = 0; 1 < arrayInt.length; i++) {
+        int[] arrayInt = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            System.out.print("Input element " + i + " : ");
+            arrayInt[i] = scanner.nextInt();
+        }
+
+        System.out.print("Input the key you want to search for: ");
+        int key = scanner.nextInt();
+
+        boolean found = false;
+        for (int i = 0; i < n; i++) {
             if (arrayInt[i] == key) {
-                result = i;
-                break;
+                System.out.println("Key found at index position: " + i);
+                found = true;
             }
         }
-        System.out.println("The key in the array is located at index position : " + result);
+        if (!found) {
+            System.out.println("Sorry, Key not found");
+        }
 
         scanner.close();
     }
